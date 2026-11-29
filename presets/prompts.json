@@ -1,0 +1,33 @@
+{
+  "_note": "The model understands English prompts. 'label' is shown in the UI, 'prompt' is sent to the model. Add your own presets here.",
+  "presets": [
+    {
+      "label": "Custom (write your own)",
+      "prompt": ""
+    },
+    {
+      "label": "Phone repair shop – technician welcome",
+      "prompt": "A friendly young technician in a clean dark blue polo shirt stands behind the counter of a bright, modern phone repair shop. Shelves with smartphones and accessories are softly blurred in the background. He is speaking warmly to the camera, smiling, with natural hand gestures and gentle head movements. Soft, even studio lighting, sharp focus on the face."
+    },
+    {
+      "label": "Shop owner – special offer announcement",
+      "prompt": "A confident shop owner wearing a neat shirt stands in front of a well-lit electronics store display. He is talking enthusiastically to the camera, announcing a special offer, nodding and occasionally pointing to the side. Warm lighting, clean background, natural expressions, realistic skin texture."
+    },
+    {
+      "label": "Customer review / testimonial",
+      "prompt": "A happy customer sits in a cozy, softly lit room, holding a smartphone in one hand. She is speaking sincerely to the camera, sharing her experience, smiling and nodding naturally. Shallow depth of field, warm natural light from a window, realistic and relaxed."
+    },
+    {
+      "label": "Teacher / tutorial explainer",
+      "prompt": "A friendly teacher stands in front of a clean whiteboard in a bright classroom. She is explaining a topic to the camera clearly and calmly, using small hand gestures and natural head movements. Even lighting, sharp focus on the face, professional and approachable."
+    },
+    {
+      "label": "News anchor style",
+      "prompt": "A professional news presenter in formal attire sits at a modern news desk with a softly blurred studio background and blue accent lights. The presenter is speaking clearly and confidently to the camera with subtle head movements and natural blinking. Broadcast-quality lighting."
+    },
+    {
+      "label": "Outdoor vlog",
+      "prompt": "A cheerful person stands outdoors on a sunny street with trees and shops softly blurred behind. They are talking energetically to the camera like a vlogger, smiling, with lively facial expressions and natural hand gestures. Natural daylight, handheld feel, realistic."
+    }
+  ]
+}

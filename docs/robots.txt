@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shoaibriazdev.github.io/video-face-clone-studio/sitemap.xml

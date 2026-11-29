@@ -1,0 +1,7 @@
+jobs/
+weights/
+LongCat-Video/
+audio_temp_file/
+__pycache__/
+*.mp4
+.DS_Store

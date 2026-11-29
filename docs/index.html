@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Face Clone Studio: Turn a Photo into a Talking Video with AI</title>
+<meta name="description" content="Free, open-source AI talking photo tool. Upload one face photo and a voice clip and get a lip-synced talking video, 10+ minutes long. English and Urdu web UI for LongCat-Video-Avatar.">
+<meta name="keywords" content="ai-video, talking-avatar, talking-photo, lip-sync, photo-to-video, ai-video-generator, audio-driven, digital-human, face-animation, gradio, longcat-video, heygen-alternative, urdu, text-to-speech-video, open-source, AI talking photo free, photo bolne wali video, Urdu AI video">
+<link rel="canonical" href="https://shoaibriazdev.github.io/video-face-clone-studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Video Face Clone Studio: Turn a Photo into a Talking Video with AI">
+<meta property="og:description" content="Upload a face photo and a voice clip, get a lip-synced talking video. Free, open source, English and Urdu UI.">
+<meta property="og:url" content="https://shoaibriazdev.github.io/video-face-clone-studio/">
+<meta property="og:image" content="https://shoaibriazdev.github.io/video-face-clone-studio/img/ui-english.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Video Face Clone Studio: Turn a Photo into a Talking Video with AI">
+<meta name="twitter:description" content="Upload a face photo and a voice clip, get a lip-synced talking video. Free and open source.">
+<meta name="twitter:image" content="https://shoaibriazdev.github.io/video-face-clone-studio/img/ui-english.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Video Face Clone Studio",
+  "description": "Free, open-source web app that turns one face photo and a voice clip into a lip-synced talking video, with an English and Roman Urdu interface. Runs Meituan's LongCat-Video-Avatar 1.6 model.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Linux",
+  "softwareVersion": "1.0.0",
+  "url": "https://shoaibriazdev.github.io/video-face-clone-studio/",
+  "downloadUrl": "https://github.com/shoaibriazdev/video-face-clone-studio/releases/latest",
+  "codeRepository": "https://github.com/shoaibriazdev/video-face-clone-studio",
+  "screenshot": "https://shoaibriazdev.github.io/video-face-clone-studio/img/ui-english.jpg",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "Shoaib Riaz", "url": "https://github.com/shoaibriazdev" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root {
+  --bg: #f7f6f2; --surface: #ffffff; --text: #17181b; --muted: #5d6068; --line: #e2e0d9;
+  --accent: #e2562b; --accent-2: #2b6be2; --accent-text: #ffffff; --code-bg: #f0eee8;
+  --glow: rgba(226, 86, 43, .18);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1013; --surface: #17191d; --text: #eef0f4; --muted: #a3a8b3; --line: #2a2d33;
+          --accent: #ff7a4f; --accent-2: #6b9bff; --accent-text: #1a0d07; --code-bg: #1d2025;
+          --glow: rgba(255, 122, 79, .22); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--accent); }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; }
+.brand { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.brand-dot { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: inline-block; }
+.top nav a { text-decoration: none; font-weight: 600; margin-left: 18px; color: var(--text); }
+
+/* hero */
+.hero { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 40px 0 72px; }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; z-index: -1; animation: drift 14s ease-in-out infinite alternate; }
+.blob.a { width: 360px; height: 360px; background: var(--accent); top: -40px; right: 6%; opacity: .22; }
+.blob.b { width: 300px; height: 300px; background: var(--accent-2); bottom: 0; right: 30%; opacity: .18; animation-delay: -6s; }
+@keyframes drift { to { transform: translate(-40px, 30px) scale(1.08); } }
+.tag { display: inline-block; font-size: .85rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--glow); color: var(--accent); margin-bottom: 16px; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.4rem); line-height: 1.06; letter-spacing: -.035em; margin: 0 0 18px; text-wrap: balance; }
+h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 26px; max-width: 32em; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); transition: transform .2s ease, box-shadow .2s ease; }
+.btn.primary { background: var(--accent); color: var(--accent-text); box-shadow: 0 8px 24px var(--glow); }
+.btn.ghost { color: var(--accent); }
+.btn:hover { transform: translateY(-2px); }
+.note { color: var(--muted); font-size: .92rem; margin-top: 14px; }
+
+/* 3D screenshot stack */
+.stage { perspective: 1400px; height: 460px; position: relative; }
+.card3d { position: absolute; width: 78%; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface);
+  box-shadow: 0 30px 60px rgba(0,0,0,.18); transform-style: preserve-3d; }
+.card3d img { display: block; width: 100%; height: auto; }
+.card3d.back { right: 0; top: 0; transform: rotateY(-22deg) rotateX(8deg) translateZ(-60px); animation: floatB 7s ease-in-out infinite; }
+.card3d.front { left: 0; top: 70px; transform: rotateY(-16deg) rotateX(6deg); animation: floatF 6s ease-in-out infinite; }
+@keyframes floatF { 50% { transform: rotateY(-12deg) rotateX(4deg) translateY(-14px); } }
+@keyframes floatB { 50% { transform: rotateY(-26deg) rotateX(10deg) translateZ(-60px) translateY(10px); } }
+.chip { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .85rem; font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0,0,0,.12); animation: bob 5s ease-in-out infinite; }
+.chip.one { right: 4%; bottom: 40px; }
+.chip.two { left: 6%; top: 18px; animation-delay: -2.5s; }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+
+section { padding: 64px 0; border-top: 1px solid var(--line); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -.025em; margin: 0 0 10px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 30px; max-width: 40em; }
+
+/* animated diagram */
+.flow { width: 100%; height: auto; display: block; }
+.flow .box { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.flow .num { fill: var(--accent); font-weight: 700; font-size: 15px; }
+.flow .lbl { fill: var(--text); font-weight: 700; font-size: 17px; }
+.flow .small { fill: var(--muted); font-size: 13px; }
+.flow .ico { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.flow .ico2 { fill: none; stroke: var(--accent-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.flow .arrow { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 8 8; animation: dash 1.2s linear infinite; }
+.flow .head { fill: var(--accent); }
+.flow .wave rect { fill: var(--accent-2); transform-origin: center; transform-box: fill-box; animation: eq 1s ease-in-out infinite; }
+.flow .wave rect:nth-child(2) { animation-delay: -.2s; } .flow .wave rect:nth-child(3) { animation-delay: -.4s; }
+.flow .wave rect:nth-child(4) { animation-delay: -.6s; } .flow .wave rect:nth-child(5) { animation-delay: -.8s; }
+.flow .spin { transform-origin: center; transform-box: fill-box; animation: spin 6s linear infinite; }
+.flow .play { fill: var(--accent); }
+@keyframes dash { to { stroke-dashoffset: -16; } }
+@keyframes eq { 50% { transform: scaleY(.35); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* screenshots */
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; perspective: 1200px; }
+figure { margin: 0; }
+.tilt { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 18px 40px rgba(0,0,0,.12);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; transform: rotateX(6deg); }
+.tilt:hover { transform: rotateX(0) translateY(-6px) scale(1.02); box-shadow: 0 28px 60px rgba(0,0,0,.18); }
+.tilt img { display: block; width: 100%; height: auto; }
+figcaption { text-align: center; font-weight: 600; margin-top: 12px; color: var(--muted); }
+
+/* features */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: transform .3s ease, border-color .3s; }
+.feat:hover { transform: translateY(-4px); border-color: var(--accent); }
+.feat svg { width: 30px; height: 30px; stroke: var(--accent); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+.feat h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.feat p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+.req { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--accent-2); border-radius: 14px; padding: 20px 24px; }
+.req ul { margin: 8px 0 0; padding-left: 1.2em; }
+.req li { margin: 0 0 6px; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--code-bg); border-radius: 10px; }
+code { padding: 2px 6px; font-size: .9em; }
+pre { padding: 16px 18px; overflow-x: auto; font-size: .88rem; line-height: 1.55; margin: 0 0 14px; }
+pre code { background: none; padding: 0; }
+.resp { background: var(--glow); border-radius: 14px; padding: 18px 22px; }
+.resp strong { color: var(--accent); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: .92rem; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 16px; }
+  .stage { height: 380px; }
+  .grid, .shots { grid-template-columns: 1fr; }
+  .top nav a { margin-left: 12px; }
+}
+@media (max-width: 480px) { .stage { height: 300px; } .top nav a.hide-sm { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="brand"><span class="brand-dot" aria-hidden="true"></span>Video Face Clone Studio</span>
+  <nav>
+    <a class="hide-sm" href="#how">How it works</a>
+    <a href="https://github.com/shoaibriazdev/video-face-clone-studio">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div>
+  <div>
+    <span class="tag">Free &amp; open source · English / Urdu</span>
+    <h1>Turn a photo into a <span class="grad">talking video</span> with AI</h1>
+    <p class="lead">Upload one face photo and a voice clip. The face speaks your audio with natural lip-sync, expressions and head movement, for videos 10+ minutes long.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/shoaibriazdev/video-face-clone-studio/releases/latest">Download (zip)</a>
+      <a class="btn ghost" href="https://github.com/shoaibriazdev/video-face-clone-studio">View on GitHub</a>
+    </div>
+    <p class="note">MIT licence · runs on a rented NVIDIA GPU · demo mode works on any PC</p>
+  </div>
+  <div class="stage" aria-label="Screenshots of the app in English and Urdu">
+    <div class="card3d back"><img src="img/ui-urdu.jpg" alt="Video Face Clone Studio in Roman Urdu" width="560" height="515"></div>
+    <div class="card3d front"><img src="img/ui-english.jpg" alt="Video Face Clone Studio in English: photo upload, demo mode notice" width="560" height="515"></div>
+    <span class="chip two">🎙️ Voice → lip-sync</span>
+    <span class="chip one">🎬 10+ min videos</span>
+  </div>
+</div>
+
+<section id="how" class="reveal">
+  <h2>How it works</h2>
+  <p class="sub">Four steps, start to finish. The AI animates the face about three seconds at a time and joins the clips into one video.</p>
+  <svg class="flow" viewBox="0 0 1000 230" role="img" aria-label="1 Photo, then 2 Voice, then 3 AI engine animates the face in about 3-second clips, then 4 Talking video as MP4">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0 L10 5 L0 10z"/></marker></defs>
+    <!-- 1 photo -->
+    <rect class="box" x="10" y="20" width="200" height="190" rx="18"/>
+    <text class="num" x="30" y="50">1</text>
+    <g class="ico" transform="translate(70 62)"><rect x="0" y="0" width="80" height="64" rx="10"/><circle cx="40" cy="26" r="11"/><path d="M18 58c5-12 13-17 22-17s17 5 22 17"/></g>
+    <text class="lbl" x="110" y="160" text-anchor="middle">Photo</text>
+    <text class="small" x="110" y="182" text-anchor="middle">one clear face</text>
+    <path class="arrow" d="M218 115 H 262" marker-end="url(#ah)"/>
+    <!-- 2 voice -->
+    <rect class="box" x="270" y="20" width="200" height="190" rx="18"/>
+    <text class="num" x="290" y="50">2</text>
+    <g class="wave" transform="translate(326 70)"><rect x="0" y="16" width="12" height="40" rx="6"/><rect x="20" y="0" width="12" height="72" rx="6"/><rect x="40" y="10" width="12" height="52" rx="6"/><rect x="60" y="4" width="12" height="64" rx="6"/><rect x="80" y="20" width="12" height="32" rx="6"/></g>
+    <text class="lbl" x="370" y="160" text-anchor="middle">Voice</text>
+    <text class="small" x="370" y="182" text-anchor="middle">mp3, wav or mic</text>
+    <path class="arrow" d="M478 115 H 522" marker-end="url(#ah)"/>
+    <!-- 3 engine -->
+    <rect class="box" x="530" y="20" width="200" height="190" rx="18"/>
+    <text class="num" x="550" y="50">3</text>
+    <g transform="translate(590 60)"><g class="ico2 spin"><circle cx="40" cy="40" r="22"/><path d="M40 6v10M40 64v10M6 40h10M64 40h10M16 16l7 7M57 57l7 7M64 16l-7 7M23 57l-7 7"/></g></g>
+    <text class="lbl" x="630" y="160" text-anchor="middle">AI engine</text>
+    <text class="small" x="630" y="182" text-anchor="middle">~3-second clips</text>
+    <path class="arrow" d="M738 115 H 782" marker-end="url(#ah)"/>
+    <!-- 4 video -->
+    <rect class="box" x="790" y="20" width="200" height="190" rx="18"/>
+    <text class="num" x="810" y="50">4</text>
+    <g class="ico" transform="translate(850 66)"><rect x="0" y="0" width="80" height="58" rx="10"/></g>
+    <path class="play" d="M882 80 L904 95 L882 110z"/>
+    <text class="lbl" x="890" y="160" text-anchor="middle">Talking video</text>
+    <text class="small" x="890" y="182" text-anchor="middle">mp4</text>
+  </svg>
+</section>
+
+<section class="reveal">
+  <h2>Screenshots</h2>
+  <p class="sub">The whole interface switches between English and Roman Urdu with one click.</p>
+  <div class="shots">
+    <figure><div class="tilt"><img src="img/ui-english.jpg" alt="English interface of Video Face Clone Studio" width="560" height="515" loading="lazy"></div><figcaption>English UI</figcaption></figure>
+    <figure><div class="tilt"><img src="img/ui-urdu.jpg" alt="Roman Urdu interface of Video Face Clone Studio" width="560" height="515" loading="lazy"></div><figcaption>Urdu UI</figcaption></figure>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Features</h2>
+  <p class="sub">Built for small businesses and creators who want a talking presenter without filming.</p>
+  <div class="grid">
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 5h10M9 3v2M6 5c0 5 3 8 7 9M12 5c0 4-3 8-8 10"/><path d="M14 21l4-9 4 9M15.5 18h5"/></svg><h3>English / Urdu switch</h3><p>The full interface in English or Roman Urdu.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Mic recording</h3><p>Record your voice in the browser, or upload mp3 or wav.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg><h3>6 scene presets</h3><p>Shop welcome, offer, review, teacher, news and vlog prompts.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><h3>Long videos</h3><p>10+ minute videos, built clip by clip without drifting.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg><h3>One-click RunPod setup</h3><p>One script installs everything, downloads the weights and starts the app.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Demo mode</h3><p>Try the interface on any Windows or Mac PC without a GPU.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>What you need</h2>
+  <div class="req">
+    <ul>
+      <li><strong>NVIDIA A100 80GB or H100</strong>, or a 48GB card (A6000, L40S) with INT8</li>
+      <li>About <strong>120 GB</strong> of free disk, Linux with CUDA 12.x</li>
+      <li>It <strong>does not run on normal laptops</strong>; there you can only test the UI in demo mode</li>
+      <li>Easiest: rent a GPU on <a href="https://www.runpod.io">RunPod</a> or <a href="https://vast.ai">Vast.ai</a> (about $1.5–2.5 per hour) and stop it when you are done</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Quick start</h2>
+  <p class="sub">On a RunPod pod (PyTorch 2.x template, A100 80GB, 150 GB disk, HTTP port 7860):</p>
+<pre><code>git clone https://github.com/shoaibriazdev/video-face-clone-studio.git
+cd video-face-clone-studio
+bash setup_runpod.sh            # on a 48GB GPU:  bash setup_runpod.sh --int8</code></pre>
+  <p>When setup finishes the app starts by itself. In RunPod open <strong>Connect → HTTP 7860</strong>, add a photo and audio, pick a preset and click <strong>Generate video</strong>.</p>
+  <p>Try the interface without a GPU:</p>
+<pre><code>pip install -r requirements.txt
+python studio/app.py --demo</code></pre>
+</section>
+
+<section class="reveal">
+  <div class="resp">
+    <h2>Use it responsibly</h2>
+    <p>Only use <strong>your own</strong> face and voice, or ones you have <strong>permission</strong> to use. Making someone appear to say something without their consent is wrong and illegal in many countries. Label AI-generated videos when you post them.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  AI engine: <a href="https://github.com/meituan-longcat/LongCat-Video">LongCat-Video-Avatar</a> by Meituan (MIT).
+  Studio app by <a href="https://github.com/shoaibriazdev">Shoaib Riaz</a>.
+</footer>
+
+</div>
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
