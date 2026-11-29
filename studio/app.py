@@ -1,5 +1,5 @@
 """
-Video Face Clone Studio
+AI Talking Photo
 =======================
 Photo + voice  ->  talking video.
 
@@ -139,7 +139,7 @@ def fake_preview(image: str, audio: str, seconds: float, out: Path) -> None:
 T = {
     "en": {
         "header": (
-            "# Video Face Clone Studio\n"
+            "# AI Talking Photo\n"
             "**Photo + voice → talking video.** Give a clear face photo and an audio clip "
             "(voice note, recording or mp3). The model makes the face speak in sync with the audio.\n\n"
             "<sub>Powered by the open-source "
@@ -180,7 +180,7 @@ T = {
     },
     "ur": {
         "header": (
-            "# Video Face Clone Studio\n"
+            "# AI Talking Photo\n"
             "**Photo + awaaz → bolti hui video.** Ek saaf chehre wali photo aur audio "
             "(voice note, recording ya mp3) dein. Model chehre ko audio ke saath bulwa dega.\n\n"
             "<sub>Powered by the open-source "
@@ -318,7 +318,7 @@ def build_ui() -> gr.Blocks:
     labels = list(PRESETS.keys())
     first = labels[1] if len(labels) > 1 else labels[0]
     t = T[APP_ARGS.lang]
-    with gr.Blocks(title="Video Face Clone Studio") as ui:
+    with gr.Blocks(title="AI Talking Photo") as ui:
         lang = gr.Radio(LANGS, value=APP_ARGS.lang, label="Language / Zabaan", container=False)
         header = gr.Markdown(t["header"])
         demo_banner = gr.Markdown(t["demo_banner"], visible=APP_ARGS.demo)
@@ -369,7 +369,7 @@ def build_ui() -> gr.Blocks:
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="Video Face Clone Studio")
+    p = argparse.ArgumentParser(description="AI Talking Photo")
     p.add_argument("--host", default="0.0.0.0")
     p.add_argument("--port", type=int, default=7860)
     p.add_argument("--share", action="store_true", help="Public gradio.live link")

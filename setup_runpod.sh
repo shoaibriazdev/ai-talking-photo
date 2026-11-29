@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Video Face Clone Studio — one-click setup for a rented NVIDIA GPU
+# AI Talking Photo — one-click setup for a rented NVIDIA GPU
 # (RunPod / Vast.ai / Lambda, Ubuntu + CUDA 12.x image, e.g. "RunPod PyTorch 2.x")
 #
 #   bash setup_runpod.sh            # full setup + start the UI

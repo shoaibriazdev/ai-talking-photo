@@ -1,10 +1,10 @@
-# Video Face Clone Studio — AI Talking Photo to Video (English / Urdu)
+# AI Talking Photo — Free Photo to Talking Video with AI Lip Sync (English / Urdu)
 
-**[Live page](https://shoaibriazdev.github.io/video-face-clone-studio/)** · [Download v1.0](https://github.com/shoaibriazdev/video-face-clone-studio/releases/latest)
+**[Live page](https://shoaibriazdev.github.io/ai-talking-photo/)** · [Download v1.0](https://github.com/shoaibriazdev/ai-talking-photo/releases/latest)
 
 **Photo + voice → talking video.** Upload one face photo and an audio clip. The face speaks the audio with natural lip-sync, facial expressions and head movement. Videos can run 10+ minutes. Free and open source.
 
-![Video Face Clone Studio UI](docs/img/ui-english.jpg)
+![AI Talking Photo UI](docs/img/ui-english.jpg)
 
 **Keywords:** AI talking avatar, photo to video, lip sync AI, talking photo, audio driven video, AI video generator, face animation, digital human, open source HeyGen alternative, Urdu AI tool, LongCat-Video-Avatar web UI, Gradio
 
@@ -38,8 +38,8 @@ Easiest option: rent a GPU on [RunPod](https://www.runpod.io) or [Vast.ai](https
 1. Create a pod: template **RunPod PyTorch 2.x**, GPU **A100 80GB**, disk **150 GB**, expose HTTP port **7860**.
 2. In the pod's terminal:
    ```bash
-   git clone https://github.com/shoaibriazdev/video-face-clone-studio.git
-   cd video-face-clone-studio
+   git clone https://github.com/shoaibriazdev/ai-talking-photo.git
+   cd ai-talking-photo
    bash setup_runpod.sh            # on a 48GB GPU:  bash setup_runpod.sh --int8
    ```
 3. When setup finishes, the app starts on its own. In RunPod open **Connect → HTTP 7860**.
